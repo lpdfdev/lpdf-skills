@@ -37,7 +37,7 @@ const pdf: Uint8Array = await engine.render(doc)
 ### .NET
 
 ```bash
-dotnet add package Lpdfio.Lpdf
+dotnet add package Lpdf
 ```
 
 ```csharp
@@ -313,11 +313,13 @@ The L builder API mirrors the XML structure exactly. Every element is a builder 
 
 ## License Key
 
-A key is optional. Set it on the engine after creating it, with `setLicenseKey` (in Node.js, PHP and Java; `set_license_key` in Python, `SetLicenseKey` in .NET). It is not a constructor argument, and the SDKs do not read an environment variable, so read your own and pass it in:
+Production use needs a key, free under the Community license, except personal use; outside production, such as development, testing and evaluation, a key is optional. A library or framework built on Lpdf ships no key: each developer who builds with it sets their own. Set it on the engine after creating it, with `setLicenseKey` (in Node.js, PHP and Java; `set_license_key` in Python, `SetLicenseKey` in .NET). It is not a constructor argument, and the SDKs do not read an environment variable, so read your own and pass it in:
 
 ```typescript
 const engine = L.engine()
-if (process.env.LPDF_LICENSE) engine.setLicenseKey(process.env.LPDF_LICENSE)
+if (process.env.LPDF_LICENSE_KEY) engine.setLicenseKey(process.env.LPDF_LICENSE_KEY)
 ```
 
-Without a valid key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name "Lpdf", one link to lpdf.io. The `lpdf` command reads the key from the `LPDF_LICENSE` environment variable, which the developer sets. Never write a key into a command, a file or code.
+Without a working key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name "Lpdf", one link to lpdf.io. The `lpdf` command reads the key from the `LPDF_LICENSE_KEY` environment variable, which the developer sets. Never write a key into a command, a file or code.
+
+A Community key works until its date, by the machine's clock. A Professional or Enterprise key works on every version of Lpdf released by the end of the paid term it was issued in, whatever the date, so a deployment keeps working after the term; a version released after it needs a renewed license and a new key. `checkLicenseKey()` (`check_license_key` in Python, `CheckLicenseKey` in .NET) says what the engine makes of a key: its `status`, such as `licensed`, `expired` for a Community key past its date, or `released_after_term` for a paid key on a version released after its term, and once the key verifies, its `tier`, `license`, and `expires` for a Community key or `covers` for a paid one, the end of its term.
