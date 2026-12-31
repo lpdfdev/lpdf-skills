@@ -9,11 +9,11 @@ All SDKs follow the same pattern: create an engine, load assets, build a documen
 ### Node.js
 
 ```bash
-npm install @lpdfio/lpdf
+npm install @lpdfdev/lpdf
 ```
 
 ```typescript
-import { L, NoAttr } from '@lpdfio/lpdf'
+import { L, NoAttr } from '@lpdfdev/lpdf'
 
 const engine = L.engine()
 
@@ -67,7 +67,7 @@ byte[] pdf = engine.Render(doc);
 ### PHP
 
 ```bash
-composer require lpdfio/lpdf
+composer require lpdfdev/lpdf
 ```
 
 PHP 8.2+, with the DOM extension (`ext-dom`; on Debian and Ubuntu the `php-xml` package), which reads the `src` of the files a document carries. The package carries the engine twice, and the SDK picks the runner itself (`runner: 'auto'`, the default):
@@ -106,7 +106,7 @@ $pdf = $engine->render($doc); // string of bytes
 ### Python
 
 ```bash
-pip install lpdfio-lpdf
+pip install lpdf
 ```
 
 Python 3.11+, on Linux (x86_64, aarch64; glibc and musl), macOS or Windows. `pip install` is the whole setup: the engine runs inside Python on the [`wasmtime`](https://pypi.org/project/wasmtime/) package, which pip installs with the SDK, and there is no program to put on `PATH`. A render releases the GIL, so renders on threads run in parallel (a thread pool, or `asyncio.to_thread` in async code). The first render of a process compiles the engine, a few hundred milliseconds.
@@ -132,16 +132,16 @@ pdf: bytes = engine.render(doc)
 
 ### Java
 
-`io.lpdf:lpdf` on Maven Central (Gradle: `implementation("io.lpdf:lpdf:<version>")`).
+`dev.lpdf:lpdf` on Maven Central (Gradle: `implementation("dev.lpdf:lpdf:<version>")`).
 
 Java 17+. No native code: the engine is compiled to JVM classes inside the jar and runs on [Endive](https://github.com/bytecodealliance/endive), a WebAssembly runtime written in Java and the SDK's one dependency. `render` runs on the caller's thread and returns the bytes. An engine is shared by every thread: each render runs in an instance of the engine of its own, so renders on threads run in parallel. A `src` is read only through `EngineOptions.srcFallback`, as in .NET (*L Builder vs. XML*, Assets).
 
 ```java
-import io.lpdf.*;
+import dev.lpdf.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import static io.lpdf.L.NoAttr;
+import static dev.lpdf.L.NoAttr;
 
 var engine = L.engine();
 engine.loadFont("body", Files.readAllBytes(Path.of("fonts/Inter-Regular.ttf")));
@@ -181,7 +181,7 @@ L.engine(EngineOptions(timeout=60))                     # from lpdf import Engin
 ```
 
 ```java
-L.engine(new EngineOptions().timeout(60))               // import io.lpdf.EngineOptions;
+L.engine(new EngineOptions().timeout(60))               // import dev.lpdf.EngineOptions;
 ```
 
 - **JS** renders on one worker kept warm, one render at a time: `worker_threads` in Node, a Web Worker in the browser. At the limit the worker is stopped and the next render starts a new one. A Node script that renders ends by itself. The browser's worker starts from a `blob:` URL and the engine is compiled on the page, so a page with a Content-Security-Policy must allow `blob:` in `worker-src` and `'wasm-unsafe-eval'` in its `script-src` (or `default-src` where it sets no `script-src`). `initLpdf`'s first argument is the URL the site serves `lpdf_bg.wasm` from; left out, it fetches `dist/wasm/lpdf_bg.wasm` beside the package's `dist/browser.js`.
@@ -209,10 +209,10 @@ L.engine(EngineOptions(max_memory_mb=2048))             # from lpdf import Engin
 ```
 
 ```java
-L.engine(new EngineOptions().maxMemoryMb(2048))         // import io.lpdf.EngineOptions;
+L.engine(new EngineOptions().maxMemoryMb(2048))         // import dev.lpdf.EngineOptions;
 ```
 
-A crash of the engine, a fault in it or memory that runs out before the cap stops the render, fails the render with the same message in every SDK: `The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues.` A stamp, a merge and a split that crash name themselves and ask for their PDFs: `The engine crashed during the split. This is a bug in Lpdf, or the split ran out of memory before its cap stopped it: please report it with the PDF at https://github.com/lpdfio/lpdf/issues.` The engine's own error is the `cause` in JS and Java, the `InnerException` in .NET, the previous exception in PHP and the cause the exception is raised from in Python. The next render runs on a fresh engine.
+A crash of the engine, a fault in it or memory that runs out before the cap stops the render, fails the render with the same message in every SDK: `The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues.` A stamp, a merge and a split that crash name themselves and ask for their PDFs: `The engine crashed during the split. This is a bug in Lpdf, or the split ran out of memory before its cap stopped it: please report it with the PDF at https://github.com/lpdfdev/lpdf/issues.` The engine's own error is the `cause` in JS and Java, the `InnerException` in .NET, the previous exception in PHP and the cause the exception is raised from in Python. The next render runs on a fresh engine.
 
 ### Nesting depth
 
@@ -239,7 +239,7 @@ var pdf = engine.Render(xml, new RenderOptions { Data = data });
 
 ```java
 // Java: maps, lists and records; data that is JSON text already goes in dataJson(…) as it is
-import io.lpdf.RenderOptions;
+import dev.lpdf.RenderOptions;
 
 byte[] pdf = engine.render(xml, new RenderOptions().data(Map.of("invoice", Map.of("number", "INV-001"), "items", List.of(...))));
 ```
@@ -262,7 +262,7 @@ The L builder API mirrors the XML structure exactly. Every element is a builder 
 
 - **Types**: each attribute has the schema's type. A boolean is a boolean and a number a number: `bold: true`, a grid's `cols: 3`, `opacity: 0.5` in Node.js and PHP, `bold=True`, `cols=3` in Python, `Bold = true`, `Cols = 3` in .NET, `bold(true)`, `cols(3)` in Java. A table's `cols`, its column widths, stays a string (`cols: '2fr 1fr'`). `line-height` takes a token name as a string or a factor as a number, `lineHeight: 'm'` or `lineHeight: 1.5` (`str | float` in Python, `string|float` in PHP, a `LineHeight` struct in .NET that converts from either, two setters in Java, `lineHeight("m")` and `lineHeight(1.5)`). Everything else is a string, lengths included (`fontSize: '12pt'`), and a word of a closed enumeration is a string with a constant for it (*Constants*). TypeScript, C# and Java refuse a wrong type when they compile, PHP when the object is made (a scalar of another type only in a file with `declare(strict_types=1)`), and the engine when it renders for Python and plain JavaScript: `cols: '3'` is an error there, `grid: cols must be a whole number from 1 to 12, not "3"`, as is an attribute the element doesn't have. A whole number written as a float, `cols=6 / 2` in Python, counts as the whole number.
 - **Required attributes** are required by the attribute class: `href` on `link`, `type` and `name` on `field`, `width` and `height` on `rect`, `name` on a font or image.
-- **Attributes by name** in Python and PHP. In Python an attribute class takes its attributes as keyword arguments, `TextAttr(font_size='xl')`, and raises a `TypeError` for positional ones, so an attribute added in a later version never changes what a call sets. So do `SectionAttr`, the `Document…` classes, `RenderOptions` and `EngineOptions`. In PHP it takes named arguments, `new TextAttr(fontSize: 'xl')`. A positional call isn't supported, though PHP doesn't stop it: the parameters follow the schema's order, so an attribute added in a later version can move them. In Java each attribute is a setter of its name that returns the object, `new TextAttr().fontSize("xl")`, so the calls chain, and `NoAttr` (`import static io.lpdf.L.NoAttr`) stands for no attributes.
+- **Attributes by name** in Python and PHP. In Python an attribute class takes its attributes as keyword arguments, `TextAttr(font_size='xl')`, and raises a `TypeError` for positional ones, so an attribute added in a later version never changes what a call sets. So do `SectionAttr`, the `Document…` classes, `RenderOptions` and `EngineOptions`. In PHP it takes named arguments, `new TextAttr(fontSize: 'xl')`. A positional call isn't supported, though PHP doesn't stop it: the parameters follow the schema's order, so an attribute added in a later version can move them. In Java each attribute is a setter of its name that returns the object, `new TextAttr().fontSize("xl")`, so the calls chain, and `NoAttr` (`import static dev.lpdf.L.NoAttr`) stands for no attributes.
 - **Layers** are builders over attribute classes too, and go in a section's content beside the layout: `L.layer(LayerAttr, content)` holds `L.rect(RectAttr)`, `L.circle`, `L.ellipse`, `L.line`, `L.path`, `L.textAt(TextAtAttr, content)`, `L.imgAt(ImgAtAttr)` and `L.barcodeAt(BarcodeAtAttr)`. Every element but a line and a path is placed by `x` and `y`, its box's top-left corner, and `anchor` places any of them against the page.
 - **Margin**: `margin` is an attribute of the layout, `LayoutAttr` (`L.layout({ margin: '48pt' }, …)` in Node.js). The document and section attributes have none.
 - **Constants** for the schema's closed enumerations, one for each, named as
@@ -320,6 +320,6 @@ const engine = L.engine()
 if (process.env.LPDF_LICENSE_KEY) engine.setLicenseKey(process.env.LPDF_LICENSE_KEY)
 ```
 
-Without a working key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name "Lpdf", one link to lpdf.io. The `lpdf` command reads the key from the `LPDF_LICENSE_KEY` environment variable, which the developer sets. Never write a key into a command, a file or code.
+Without a working key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name "Lpdf", one link to lpdf.dev. The `lpdf` command reads the key from the `LPDF_LICENSE_KEY` environment variable, which the developer sets. Never write a key into a command, a file or code.
 
 A Community key works until its date, by the machine's clock. A Professional or Enterprise key works on every version of Lpdf released by the end of the paid term it was issued in, whatever the date, so a deployment keeps working after the term; a version released after it needs a renewed license and a new key. `checkLicenseKey()` (`check_license_key` in Python, `CheckLicenseKey` in .NET) says what the engine makes of a key: its `status`, such as `licensed`, `expired` for a Community key past its date, or `released_after_term` for a paid key on a version released after its term, and once the key verifies, its `tier`, `license`, and `expires` for a Community key or `covers` for a paid one, the end of its term.

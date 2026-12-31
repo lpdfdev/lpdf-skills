@@ -136,7 +136,7 @@ The image must be declared in `<assets>`. It needs `width` or `height`: without 
 The layout barcode's attributes (`type`, `data`, `ec`, `hrt`, `rows`, `columns`, `check`, `color`, `background`), placed by `x`, `y` and `anchor`. It needs `width` or `height`, and fits like an image: never stretched, a QR code always square.
 
 ```xml
-<barcode-at type="qr" data="https://lpdf.io" anchor="bottom-right" x="-36pt" y="-36pt" width="72pt"/>
+<barcode-at type="qr" data="https://lpdf.dev" anchor="bottom-right" x="-36pt" y="-36pt" width="72pt"/>
 <barcode-at type="code128" data="INV-2026-001" x="48pt" y="48pt" width="160pt" height="48pt" hrt="true"/>
 <barcode-at type="pdf417" data="Ticket LPDF-2026-0042" x="48pt" y="120pt" width="220pt"/>
 ```

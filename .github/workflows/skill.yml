@@ -1,7 +1,7 @@
 name: Skill
 run-name: "${{ github.event_name == 'repository_dispatch' && format('Skill of {0}', github.event.client_payload.version) || format('Dry run: the skill of core {0}', inputs.core_ref) }}"
 
-# skills/lpdf/ and LICENSE come from lpdfio/lpdf at each release, never at a release candidate: core's release
+# skills/lpdf/ and LICENSE come from lpdfdev/lpdf at each release, never at a release candidate: core's release
 # workflow sends `core-release` with the release's tag once the release is published. So main here is always the skill
 # of the latest release, and every way of installing it (gh, npx skills, a copy) gets that one. Neither is edited here
 # by hand.
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       core_ref:
-        description: "A branch or a tag of lpdfio/lpdf to copy the skill from. Nothing is committed."
+        description: "A branch or a tag of lpdfdev/lpdf to copy the skill from. Nothing is committed."
         required: true
 
 jobs:

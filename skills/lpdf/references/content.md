@@ -13,7 +13,7 @@ Plain text or mixed runs via `<span>` children. Text has one set of defaults whe
 
 <text font-size="m">
     Mix <span font="heading">bold</span> and
-    <span color="primary" href="https://lpdf.io">linked</span> runs.
+    <span color="primary" href="https://lpdf.dev">linked</span> runs.
 </text>
 ```
 
@@ -51,7 +51,7 @@ Plain text or mixed runs via `<span>` children. Text has one set of defaults whe
 ```xml
 <column gap="m">
     <text>
-        <span bold="true" color="primary" href="https://lpdf.io" underline="true">Linked bold text</span>,
+        <span bold="true" color="primary" href="https://lpdf.dev" underline="true">Linked bold text</span>,
         <span href="#results" color="primary">see Results</span>,
         <span bookmark-ref="results" color="primary">{bookmark-label}, on page {bookmark-page}</span>.
     </text>
@@ -175,7 +175,7 @@ An image that sets `padding`, `background` or `border` is a box around its pictu
 ## `<barcode>` — 2D or linear barcode
 
 ```xml
-<barcode type="qr"             data="https://lpdf.io" width="80pt" ec="M"/>
+<barcode type="qr"             data="https://lpdf.dev" width="80pt" ec="M"/>
 <barcode type="datamatrix"     data="LP-2026-0042"   width="60pt"/>
 <barcode type="pdf417"         data="Boarding pass LPDF 2026, seat 12A" width="240pt" ec="5"/>
 <barcode type="code128"        data="INV-2026-001"   width="200pt" height="48pt" hrt="true"/>

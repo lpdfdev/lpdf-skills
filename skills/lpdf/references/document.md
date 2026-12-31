@@ -9,7 +9,7 @@ Every Lpdf file starts with `<lpdf version="1">`. The three optional/required to
 ```xml
 <lpdf version="1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:noNamespaceSchemaLocation="https://lpdf.io/schema/1/lpdf.xsd">
+  xsi:noNamespaceSchemaLocation="https://lpdf.dev/schema/1/lpdf.xsd">
 
   <assets>…</assets>     <!-- optional: declare fonts and images -->
   <tokens>…</tokens>     <!-- optional: define design tokens -->

@@ -8,7 +8,7 @@ What the SDKs do with PDFs that Lpdf did not make.
 
 ```typescript
 // Node: a promise, on the render worker, as render
-import { L, type StampAttr } from '@lpdfio/lpdf'
+import { L, type StampAttr } from '@lpdfdev/lpdf'
 const signed = await L.engine().stamp(contract, [
   { image: signature, page: 'last', x: '72pt', y: '640pt', width: '144pt', height: '36pt', justify: 'end' },
   { image: seal, page: 'each', anchor: 'top-right', x: '-36pt', y: '36pt', width: '72pt', height: '72pt', maxGrow: 1.5 },
@@ -40,7 +40,7 @@ signed = L.engine().stamp(contract, [
 ```
 
 ```java
-// Java: import io.lpdf.StampAttr; import io.lpdf.StampOptions;
+// Java: import dev.lpdf.StampAttr; import dev.lpdf.StampOptions;
 byte[] signed = L.engine().stamp(contract, List.of(
     new StampAttr().image(signature).page("last").x("72pt").y("640pt").width("144pt").height("36pt").justify("end"),
     new StampAttr().image(seal).page("each").anchor("top-right").x("-36pt").y("36pt").width("72pt").height("72pt").maxGrow(1.5)
@@ -54,7 +54,7 @@ byte[] signed = L.engine().stamp(contract, List.of(
 - **The output** is the input, byte for byte, with an incremental update after it. An owner password stays, with its permissions; a PDF that needs a password to open is an error.
 - **Signed PDFs** are an error unless `allowSigned` is set (`the PDF is signed, and Acrobat shows a signature as invalid once a stamp has changed a page after signing: set the allow-signed option to stamp it anyway`): a signature field that holds a signature, or a certifying signature. The stamp would keep the bytes the signature covers, but Acrobat shows the signature as invalid, since the stamp changes a page after signing, so stamp first, then sign. An empty signature field is no signature. `allowSigned` is the one field of `StampOptions`, the third argument, off by default: `stamp(pdf, stamps, { allowSigned: true })` in Node, `new StampOptions { AllowSigned = true }` in .NET, `new StampOptions(allowSigned: true)` in PHP, `StampOptions(allow_signed=True)` in Python, `new StampOptions().allowSigned(true)` in Java. With it the file is stamped, and Acrobat shows its signature as invalid.
 - **PDF/A** files of parts 1 to 3 stay PDF/A: images in sRGB at 8 bits, and the color space PDF/A asks of a page with transparency. A PNG with transparency on a PDF/A-1 file is an error: flatten it onto white. Images are drawn as artifacts, so a tagged (PDF/UA) file stays valid.
-- **Without a license key** each stamped page gets the attribution line a render draws, the Lpdf mark and name, once, in its top-right corner, over the stamps and the page's content. It links to lpdf.io, except on a tagged file.
+- **Without a license key** each stamped page gets the attribution line a render draws, the Lpdf mark and name, once, in its top-right corner, over the stamps and the page's content. It links to lpdf.dev, except on a tagged file.
 - **Not a redaction, not a signature:** a stamp covers, it does not remove, so text under it can still be selected and found. It draws a mark; it does not sign the file's bytes.
 - **Errors** are the SDK's render error (`LpdfRenderError` in Node, `EngineException` elsewhere), naming the stamp: `stamp 2: the PDF has no page 3: it has 2 pages`, `stamp 1: has no position: give it x and y, or an anchor`. A Node or Python `image` that is not bytes is a `TypeError`, and in Java a stamp without its image, page, width or height is an `IllegalArgumentException`.
 
@@ -64,7 +64,7 @@ byte[] signed = L.engine().stamp(contract, List.of(
 
 ```typescript
 // Node: a promise, on the render worker, as render
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 const merged = await L.engine().merge([
   { name: 'contract-a.pdf', pdf: a },
   { name: 'contract-b.pdf', pdf: b },
@@ -95,7 +95,7 @@ merged = L.engine().merge(
 ```
 
 ```java
-// Java: import io.lpdf.PdfSource; import io.lpdf.MergeOptions;
+// Java: import dev.lpdf.PdfSource; import dev.lpdf.MergeOptions;
 byte[] merged = L.engine().merge(
     List.of(new PdfSource().name("contract-a.pdf").pdf(a), new PdfSource().name("contract-b.pdf").pdf(b)),
     new MergeOptions().doubleSided(true));
@@ -119,7 +119,7 @@ byte[] merged = L.engine().merge(
 
 ```typescript
 // Node: a promise of a Uint8Array for each piece, on the render worker, as render
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 const engine = L.engine()
 const [terms, signaturePage] = await engine.split({ name: 'contract.pdf', pdf: contract }, ['1-4', 'last'])
 const letters = await engine.splitEvery({ name: 'letters.pdf', pdf: run }, 2, { allowRestricted: true })
@@ -147,7 +147,7 @@ letters = engine.split_every(PdfSource(name="letters.pdf", pdf=run), 2, SplitOpt
 ```
 
 ```java
-// Java: import io.lpdf.PdfSource; import io.lpdf.SplitOptions; each returns a List<byte[]>
+// Java: import dev.lpdf.PdfSource; import dev.lpdf.SplitOptions; each returns a List<byte[]>
 var engine = L.engine();
 List<byte[]> pieces = engine.split(new PdfSource().name("contract.pdf").pdf(contract), List.of("1-4", "last"));
 List<byte[]> letters = engine.splitEvery(new PdfSource().name("letters.pdf").pdf(run), 2, new SplitOptions().allowRestricted(true));
