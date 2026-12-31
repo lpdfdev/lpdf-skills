@@ -43,7 +43,7 @@ pdf = L.engine().render(xml, RenderOptions(user_password='open-sesame', owner_pa
 
 ```java
 // Java
-import io.lpdf.RenderOptions;
+import dev.lpdf.RenderOptions;
 
 byte[] pdf = L.engine().render(xml, new RenderOptions().userPassword("open-sesame").ownerPassword("owner-secret"));
 ```
@@ -83,7 +83,7 @@ L.document(new DocumentAttr().output(new DocumentOutput().encrypt(Cipher.AES_256
 - **A render without the passwords** asks by name to skip the encryption, and gets the PDF unencrypted: `skipEncryption: true` in Node and PHP, `skip_encryption=True` in Python, `SkipEncryption = true` in .NET, `skipEncryption(true)` in Java, on the same options. Without it a document that asks for encryption and has no owner password is an error, so encryption is never skipped by omission.
 - **Errors, each saying what to change:** `encrypt` with no owner password; passwords for a document without `encrypt`, so a file never goes out unencrypted while the caller believes it is locked; passwords together with skipping the encryption; `allow` without `encrypt`; a word in `allow` that isn't `all` or a permission, or a cipher in `encrypt` that isn't one.
 - The `lpdf` command line takes no passwords, since a password on the command line shows to anyone on the machine: `lpdf convert` and `lpdf benchmark` render a document that asks for encryption only with `--skip-encryption`, unencrypted, and say so without it.
-- In VS Code, **Lpdf: Export PDF** asks for the owner password and an optional open password, each typed twice and checked against the document's cipher, when the document asks for encryption, then where to save. The passwords are asked for each time and never stored. The preview, like the playground on lpdf.io, shows such a document unencrypted and says so.
+- In VS Code, **Lpdf: Export PDF** asks for the owner password and an optional open password, each typed twice and checked against the document's cipher, when the document asks for encryption, then where to save. The passwords are asked for each time and never stored. The preview, like the playground on lpdf.dev, shows such a document unencrypted and says so.
 
 ## PDF/A
 
@@ -298,7 +298,7 @@ L.document(new DocumentAttr().output(new DocumentOutput().linearize(true)), List
 
 - **What the file gets:** a linearization dictionary first, then the first page's cross-reference section, the objects opening needs, a hint stream (page offsets, shared objects, and the outline when the document has bookmarks), page 1 with everything it draws, each other page with what only it draws, in page order, the objects later pages share, and the rest. Each page names only the fonts and images it draws; a file that isn't linearized names all of them on every page, which would put them all before page 1. The same document gives the same bytes.
 - **With `encrypt`:** the file is encrypted first and linearized last, so the hints point at the encrypted objects; the passwords come with the render call as for any encrypted document (*Encryption*).
-- **Serving it:** a viewer fetches by range only from a server that answers range requests, as static file servers, S3 and CDNs do. Check with a ranged GET, `curl -s -o /dev/null -w '%{http_code}\n' -r 0-1023 <url>`, which prints `206`; a `HEAD` may get `200` even from a server that serves ranges (lpdf.io's does). A server that sends the whole file gains nothing from it.
+- **Serving it:** a viewer fetches by range only from a server that answers range requests, as static file servers, S3 and CDNs do. Check with a ranged GET, `curl -s -o /dev/null -w '%{http_code}\n' -r 0-1023 <url>`, which prints `206`; a `HEAD` may get `200` even from a server that serves ranges (lpdf.dev's does). A server that sends the whole file gains nothing from it.
 - **Afterwards:** any change to the file after the render (a stamp, a signature or pages merged in by another tool) ends the linearization: the file still opens, but a viewer loads it whole. Render again, or linearize the changed file again with `qpdf --linearize`.
 - Lpdf's CI checks the files with `qpdf --check-linearization`, which reads the hint tables back against the file.
 

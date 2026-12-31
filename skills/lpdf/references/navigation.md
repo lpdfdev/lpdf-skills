@@ -7,8 +7,8 @@ Clickable links, the PDF outline, references that print the page of a bookmark, 
 Wraps any layout content in a clickable hyperlink area. `href` is a URL, or `#id` to jump to the bookmark with that id in the same PDF.
 
 ```xml
-<link href="https://lpdf.io" gap="s">
-    <text color="primary">Visit lpdf.io</text>
+<link href="https://lpdf.dev" gap="s">
+    <text color="primary">Visit lpdf.dev</text>
 </link>
 
 <link href="#terms">

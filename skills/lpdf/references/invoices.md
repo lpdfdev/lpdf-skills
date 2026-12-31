@@ -74,7 +74,7 @@ L.document(new DocumentAttr().font("body").output(new DocumentOutput().pdfa("3b"
 
 ```typescript
 // Node
-import { L, LCrossIndustryInvoice } from '@lpdfio/lpdf'
+import { L, LCrossIndustryInvoice } from '@lpdfdev/lpdf'
 const pdf = await LCrossIndustryInvoice.generatePdf(L.engine(), template, {
     invoiceXml: readFileSync('in/invoice-2026-0412.xml'),        // required: read, and attached byte for byte
     invoiceMap,                                                 // optional: the default map without it

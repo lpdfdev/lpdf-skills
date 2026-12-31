@@ -19,7 +19,7 @@ A `<markdown>` takes the place of the `<layout>` in a section and holds Markdown
     <markdown-content><![CDATA[
       # Release notes
 
-      Version 2 adds *Markdown* to **Lpdf**. See the [docs](https://lpdf.io).
+      Version 2 adds *Markdown* to **Lpdf**. See the [docs](https://lpdf.dev).
 
       - Faster layout
       - A `markdown` element

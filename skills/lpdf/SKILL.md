@@ -1,7 +1,7 @@
 ---
 name: lpdf
-description: Write PDF documents with Lpdf, an engine that renders XML documents to PDF from Node.js, .NET, PHP, Python and Java. Use when asked to create, recreate, change or render a PDF with Lpdf (an invoice, a report, a letter, a contract, a receipt, a label), to move a template from HTML, Razor, Twig, Jinja or another PDF library to Lpdf, or to add PDF output to an app that uses Lpdf, and whenever a file holds `<lpdf>` XML or a project depends on `@lpdfio/lpdf`, NuGet's `Lpdf`, `lpdfio/lpdf`, `lpdfio-lpdf` or `io.lpdf:lpdf`. Covers writing the XML, rendering it with the `lpdf` command to check it, data binding, tables, charts, Markdown, layers, headers and footers, PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD e-invoices, encryption, code from `lpdf codegen`, and stamping, merging and splitting PDFs.
-license: Lpdf License, in LICENSE at https://github.com/lpdfio/lpdf
+description: Write PDF documents with Lpdf, an engine that renders XML documents to PDF from Node.js, .NET, PHP, Python and Java. Use when asked to create, recreate, change or render a PDF with Lpdf (an invoice, a report, a letter, a contract, a receipt, a label), to move a template from HTML, Razor, Twig, Jinja or another PDF library to Lpdf, or to add PDF output to an app that uses Lpdf, and whenever a file holds `<lpdf>` XML or a project depends on `@lpdfdev/lpdf`, NuGet's `Lpdf`, `lpdfdev/lpdf`, `lpdf` or `dev.lpdf:lpdf`. Covers writing the XML, rendering it with the `lpdf` command to check it, data binding, tables, charts, Markdown, layers, headers and footers, PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD e-invoices, encryption, code from `lpdf codegen`, and stamping, merging and splitting PDFs.
+license: Lpdf License, in LICENSE at https://github.com/lpdfdev/lpdf
 ---
 
 # Lpdf
@@ -13,7 +13,7 @@ instead of an XML file, `lpdf codegen` writes the code for the XML, so one
 document has one form, and the code of the same XML is always the same.
 
 **Is X supported?** Answer from `FEATURES.md`
-(https://github.com/lpdfio/lpdf/blob/main/FEATURES.md), not from memory or
+(https://github.com/lpdfdev/lpdf/blob/main/FEATURES.md), not from memory or
 from an example here. It lists what Lpdf supports, area by area: the version
 each feature is in since, its limits, what it refuses, and its docs page. What
 it doesn't list is not supported, even where it happens to work. Compare the
@@ -25,12 +25,12 @@ don't switch to another PDF library or to HTML to PDF without asking.
 `lpdf` renders and writes code. With Node.js it needs no install:
 
 ```sh
-npx @lpdfio/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf
-npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
+npx @lpdfdev/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf
+npx @lpdfdev/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
 ```
 
 Where `lpdf --help` answers, `lpdf` is installed (`npm install -g
-@lpdfio/lpdf`): run `lpdf convert …` and `lpdf codegen …` instead. Without
+@lpdfdev/lpdf`): run `lpdf convert …` and `lpdf codegen …` instead. Without
 Node.js, render with a short script of the app's SDK (*In the app*) that
 writes the PDF to a file.
 
@@ -71,12 +71,12 @@ Each time:
    `pdftoppm -png -r 80 invoice.pdf lpdf-pages/page`; on macOS,
    `sips -s format png invoice.pdf --out lpdf-pages/page.png` or
    `qlmanage -t -s 1000 -o lpdf-pages invoice.pdf`, both of the first page
-   only. Delete the folder when you're done. Where `@lpdfio/lpdf` is
+   only. Delete the folder when you're done. Where `@lpdfdev/lpdf` is
    installed, this splits a PDF into it, a file a page, for those two or a
    long PDF, in the project's folder, where `node_modules` has the package:
 
    ```sh
-   node -e "const {PdfEngine}=require('@lpdfio/lpdf'),fs=require('fs');fs.rmSync('lpdf-pages',{recursive:true,force:true});fs.mkdirSync('lpdf-pages');new PdfEngine().splitEvery({name:'r.pdf',pdf:fs.readFileSync('report.pdf')},1).then(p=>p.forEach((b,i)=>fs.writeFileSync('lpdf-pages/page-'+(i+1)+'.pdf',b)))"
+   node -e "const {PdfEngine}=require('@lpdfdev/lpdf'),fs=require('fs');fs.rmSync('lpdf-pages',{recursive:true,force:true});fs.mkdirSync('lpdf-pages');new PdfEngine().splitEvery({name:'r.pdf',pdf:fs.readFileSync('report.pdf')},1).then(p=>p.forEach((b,i)=>fs.writeFileSync('lpdf-pages/page-'+(i+1)+'.pdf',b)))"
    ```
 
    If the shell refuses it, put the code in `lpdf-pages.cjs` in the project
@@ -331,9 +331,9 @@ The app keeps the XML file and renders it with its data. Make the engine
 once and render with it each time.
 
 ```typescript
-// Node.js: npm install @lpdfio/lpdf
+// Node.js: npm install @lpdfdev/lpdf
 import { readFileSync } from 'node:fs'
-import { L } from '@lpdfio/lpdf'
+import { L } from '@lpdfdev/lpdf'
 const engine = L.engine()
 const xml = readFileSync('templates/invoice.xml', 'utf8')
 const pdf: Uint8Array = await engine.render(xml, { data: invoice })
@@ -349,7 +349,7 @@ byte[] pdf = engine.Render(xml, new RenderOptions { Data = invoice });
 ```
 
 ```php
-// PHP: composer require lpdfio/lpdf
+// PHP: composer require lpdfdev/lpdf
 use Lpdf\L;
 use Lpdf\Engine\RenderOptions;
 $engine = L::engine();
@@ -358,7 +358,7 @@ $pdf = $engine->render($xml, new RenderOptions(data: $invoice)); // string of by
 ```
 
 ```python
-# Python: pip install lpdfio-lpdf
+# Python: pip install lpdf
 from pathlib import Path
 from lpdf import L, RenderOptions
 engine = L.engine()
@@ -367,8 +367,8 @@ pdf: bytes = engine.render(xml, RenderOptions(data=invoice))
 ```
 
 ```java
-// Java: io.lpdf:lpdf on Maven Central
-import io.lpdf.*;
+// Java: dev.lpdf:lpdf on Maven Central
+import dev.lpdf.*;
 import java.nio.file.*;
 var engine = L.engine();
 var xml = Files.readString(Path.of("templates/invoice.xml"));
@@ -422,13 +422,13 @@ on GitHub, behind the "files" links.
 
 | File | What it shows |
 |---|---|
-| [admission-letter.xml](examples/admission-letter.xml) | A one-page letter on a university letterhead, with the crest loaded as an image ([files](https://github.com/lpdfio/lpdf/tree/main/examples/0-admission-letter)). [admission-letter-markdown.xml](examples/admission-letter-markdown.xml) is the same letter written as Markdown |
+| [admission-letter.xml](examples/admission-letter.xml) | A one-page letter on a university letterhead, with the crest loaded as an image ([files](https://github.com/lpdfdev/lpdf/tree/main/examples/0-admission-letter)). [admission-letter-markdown.xml](examples/admission-letter-markdown.xml) is the same letter written as Markdown |
 | [resume.xml](examples/resume.xml) | A one-page résumé: colours and sizes named once as tokens, two columns, wrapping tags |
 | [invoice.xml](examples/invoice.xml), [invoice.json](examples/invoice.json) | A two-page invoice filled from JSON: a repeating table, totals, a QR code, page numbers, and layers behind the layout |
-| [report.xml](examples/report.xml), [report.json](examples/report.json) | A report filled from JSON: tables across pages, charts, images, a header and a footer, and a Tabloid world map drawn in a layer ([files](https://github.com/lpdfio/lpdf/tree/main/examples/3-report)) |
+| [report.xml](examples/report.xml), [report.json](examples/report.json) | A report filled from JSON: tables across pages, charts, images, a header and a footer, and a Tabloid world map drawn in a layer ([files](https://github.com/lpdfdev/lpdf/tree/main/examples/3-report)) |
 | [installment-contract.xml](examples/installment-contract.xml) | A four-page form: boxed tables, leader lines, a small type scale, and a rotated watermark |
-| [brochure.xml](examples/brochure.xml) | A two-page landscape brochure where layers are the design and the layout sits over them: embedded fonts, shapes, a path, PDF/X ([files](https://github.com/lpdfio/lpdf/tree/main/examples/5-brochure)) |
-| [book.xml](examples/book.xml) | A pocket book of twelve chapters: a custom page size, a chapter to a page, plates, running heads ([files](https://github.com/lpdfio/lpdf/tree/main/examples/6-book)). Long: read its start and one chapter |
+| [brochure.xml](examples/brochure.xml) | A two-page landscape brochure where layers are the design and the layout sits over them: embedded fonts, shapes, a path, PDF/X ([files](https://github.com/lpdfdev/lpdf/tree/main/examples/5-brochure)) |
+| [book.xml](examples/book.xml) | A pocket book of twelve chapters: a custom page size, a chapter to a page, plates, running heads ([files](https://github.com/lpdfdev/lpdf/tree/main/examples/6-book)). Long: read its start and one chapter |
 
 ## Rules
 
