@@ -106,7 +106,7 @@ $pdf = $engine->render($doc); // string of bytes
 ### Python
 
 ```bash
-pip install lpdf
+pip install lpdfdev-lpdf
 ```
 
 Python 3.11+, on Linux (x86_64, aarch64; glibc and musl), macOS or Windows. `pip install` is the whole setup: the engine runs inside Python on the [`wasmtime`](https://pypi.org/project/wasmtime/) package, which pip installs with the SDK, and there is no program to put on `PATH`. A render releases the GIL, so renders on threads run in parallel (a thread pool, or `asyncio.to_thread` in async code). The first render of a process compiles the engine, a few hundred milliseconds.

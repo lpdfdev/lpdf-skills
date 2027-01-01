@@ -358,7 +358,7 @@ $pdf = $engine->render($xml, new RenderOptions(data: $invoice)); // string of by
 ```
 
 ```python
-# Python: pip install lpdf
+# Python: pip install lpdfdev-lpdf
 from pathlib import Path
 from lpdf import L, RenderOptions
 engine = L.engine()
